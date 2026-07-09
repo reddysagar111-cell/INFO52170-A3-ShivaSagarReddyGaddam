@@ -1,0 +1,46 @@
+name: Python CI Workflow
+
+# This workflow will run automatically whenever code is pushed to the repository
+on:
+  push:
+
+    # manually run from the Actions tab in GitHub
+  workflow_dispatch:
+
+# Jobs define the tasks that GitHub Actions will perform
+jobs:
+  # Job name: run-app
+  run-app:
+    # The job will run on the latest Ubuntu virtual machine
+    runs-on: ubuntu-latest
+
+    # Steps are the individual actions performed inside the job
+    steps:
+      # Step 1: Checkout the repository code
+      # This allows GitHub Actions to access the files in your repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Set up Python environment
+      # This installs Python version 3.11 on the GitHub Actions runner
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Step 3: Install project dependencies
+      # First, pip is upgraded.
+      # Then, if a requirements.txt file exists, all required packages are installed.
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          fi
+
+      # Step 4: Run the Python application
+      # This executes the app.py file
+      - name: Run app.py
+        run: python app.py
+
+
